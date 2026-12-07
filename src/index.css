@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cursive: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-handwriting: "Caveat", cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-midnight: #14263D;
+  --color-midnight-secondary: #203650;
+  --color-champagne: #D6B56D;
+  --color-champagne-border: #B9A16A;
+  --color-ivory: #F8F3E9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #14263D;
+    color: #F8F3E9;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #14263D;
+    color: #F8F3E9;
+    overflow-x: hidden;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Luminous Champagne Gold Gradients */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F8F3E9 0%, #EAD29A 35%, #D6B56D 68%, #B9A16A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-silver-gold-gradient {
+  background: linear-gradient(145deg, #F8F3E9 0%, #EFE2C0 30%, #D6B56D 68%, #F8F3E9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Secondary Midnight Navy Letter Surface */
+.letter-paper {
+  background-color: #203650;
+  background-image:
+    radial-gradient(rgba(214, 181, 109, 0.08) 1px, transparent 0),
+    linear-gradient(to bottom, transparent 39px, rgba(185, 161, 106, 0.14) 40px);
+  background-size: 28px 28px, 100% 40px;
+}
+
+/* Animated Radiant Glow for the Jubilee 25 */
+@keyframes jubileePulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 14px rgba(214, 181, 109, 0.52))
+      drop-shadow(0 0 34px rgba(214, 181, 109, 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 0 26px rgba(248, 243, 233, 0.78))
+      drop-shadow(0 0 58px rgba(214, 181, 109, 0.62));
+  }
+}
+
+.jubilee-glow {
+  animation: jubileePulse 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jubilee-glow {
+    animation: none;
+  }
+}
+
+/* Soft ambient shimmer on luxury buttons */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(248, 243, 233, 0.42) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  transition: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmerSweep 1.1s ease-in-out;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #14263D;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #D6B56D, #B9A16A);
+  border-radius: 9999px;
+}
